@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🇮🇹 Italy Xmas 2025 - 靜態行程表</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Lucide Icons - 為了視覺效果，我們需要手動定義 SVG 圖標的樣式，但無法像 React 組件一樣輕鬆嵌入。
+           在此靜態版本中，我們將使用簡單的文本或佔位符來代替 Lucide-react 組件。
+           如果需要真正顯示圖標，必須將 Lucide Icons 的 SVG 程式碼手動貼入 HTML 結構中。
+           為了保持文件簡潔，這裡只使用簡化的圖標佔位符。
+        */
+        .lucide-icon { display: inline-block; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 4px; font-weight: bold; }
+        .icon-plane { background-color: rgba(66, 153, 225, 0.2); color: #4299e1; } /* Blue */
+        .icon-train { background-color: rgba(246, 173, 85, 0.2); color: #f6ad55; } /* Orange */
+        .icon-food { background-color: rgba(245, 101, 101, 0.2); color: #f56565; } /* Red */
+        .icon-sightseeing { background-color: rgba(98, 203, 107, 0.2); color: #62cb6b; } /* Green */
+        .icon-shopping { background-color: rgba(255, 105, 180, 0.2); color: #ff69b4; } /* Pink */
+        .icon-hotel { background-color: rgba(162, 133, 224, 0.2); color: #a285e0; } /* Purple */
+    </style>
+    
+    <style>
+        .pb-safe { padding-bottom: 20px; } /* Fallback for safe-area-inset-bottom */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .scroll-snap-align-center { scroll-snap-align: center; }
+        
+        /* 由於無法使用 React 的 state，所有 modal 相關的 class (例如 fixed inset-0 z-[...])
+           都會被渲染成靜態結構，並預設隱藏 (display: none)。
+           如果需要顯示，請在瀏覽器的開發者工具中手動移除 hidden class。 */
+        .modal-base {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+<div class="min-h-screen bg-gray-50 font-sans pb-32 relative overflow-hidden selection:bg-indigo-100">
+    <div class="absolute top-0 left-0 w-full h-64 bg-gradient-to-br from-indigo-600 to-purple-700 rounded-b-[40px] shadow-xl z-0"></div>
+
+    <header class="relative z-10 pt-12 px-6 pb-8 text-white">
+        <div class="flex justify-between items-start mb-6">
+            <div>
+                <h2 class="text-sm font-medium opacity-80 uppercase tracking-widest mb-1">Travel Itinerary</h2>
+                <h1 class="text-3xl font-extrabold">🇮🇹 Italy Xmas 2025</h1>
+            </div>
+            <div class="flex flex-col items-center bg-white/20 backdrop-blur-md rounded-2xl p-3 shadow-inner">
+                <div class="w-8 h-8 text-yellow-400">☀️</div> 
+                <span class="text-xl font-bold mt-1">9°C</span>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-4 bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/10 shadow-lg">
+            <div class="bg-white text-indigo-600 rounded-lg p-3 text-center min-w-[60px]">
+                <span class="block text-xs font-bold uppercase">Dec</span>
+                <span class="block text-2xl font-black">12</span>
+            </div>
+            <div class="flex-1">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-bold">Milan (米蘭)</h3>
+                    <button class="p-1 bg-white/10 rounded-full transition-colors">
+                        <span class="text-white text-xs">✏️</span>
+                    </button>
+                </div>
+                <p class="text-sm opacity-90 flex items-center gap-1 mt-1">
+                    <span class="w-3 h-3">📍</span> 
+                    Via Domenico Scarlatti, 30
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 px-4 -mt-4">
+        <div class="space-y-6 pb-4">
+            <div class="relative flex group transition-all duration-300">
+                <div class="absolute left-[3.25rem] top-0 bottom-0 w-0.5 bg-gray-200 group-last:bottom-auto group-last:h-full -z-10"></div>
+                <div class="w-14 flex-shrink-0 flex flex-col items-center pt-2 cursor-grab">
+                    <span class="text-sm font-bold text-gray-600">06:30</span>
+                    <div class="mt-2 w-3 h-3 rounded-full border-2 border-white shadow-sm ring-2 bg-blue-500 ring-blue-100"></div>
+                    <span class="w-4 h-4 text-gray-300 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">☰</span>
+                </div>
+                <div class="flex-1 ml-4 bg-white rounded-2xl p-4 shadow-sm border border-gray-100 hover:shadow-md transition-shadow relative">
+                    <button class="absolute top-3 right-3 p-1.5 text-gray-300 opacity-0 group-hover:opacity-100 z-10">✏️</button>
+                    <div class="flex items-start justify-between mb-3 pr-8">
+                        <div class="flex items-center gap-3">
+                            <div class="p-2.5 rounded-xl bg-blue-100 text-blue-600 border-blue-200 relative">
+                                <span class="lucide-icon">✈️</span>
+                            </div>
+                            <h3 class="font-bold text-gray-800 leading-tight">抵達米蘭機場 (MXP)</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-4 pl-1 border-l-2 border-gray-100 ml-1 line-clamp-2">
+                        Landed MXP。辦理入境手續，領取行李。
+                    </p>
+                    <div class="flex gap-2 mt-auto">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Malpensa+Airport" target="_blank" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold text-gray-600 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors">
+                            <span class="w-3.5 h-3.5 text-indigo-500">🧭</span> 導航
+                        </a>
+                        </div>
+                </div>
+            </div>
+
+            <div class="relative flex group transition-all duration-300">
+                <div class="absolute left-[3.25rem] top-0 bottom-0 w-0.5 bg-gray-200 group-last:bottom-auto group-last:h-full -z-10"></div>
+                <div class="w-14 flex-shrink-0 flex flex-col items-center pt-2 cursor-grab">
+                    <span class="text-sm font-bold text-gray-600">09:00</span>
+                    <div class="mt-2 w-3 h-3 rounded-full border-2 border-white shadow-sm ring-2 bg-indigo-500 ring-indigo-100"></div>
+                    <span class="w-4 h-4 text-gray-300 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">☰</span>
+                </div>
+                <div class="flex-1 ml-4 bg-white rounded-2xl p-4 shadow-sm border border-gray-100 hover:shadow-md transition-shadow relative">
+                    <button class="absolute top-3 right-3 p-1.5 text-gray-300 opacity-0 group-hover:opacity-100 z-10">✏️</button>
+                    <div class="flex items-start justify-between mb-3 pr-8">
+                        <div class="flex items-center gap-3">
+                            <div class="p-2.5 rounded-xl bg-purple-100 text-purple-600 border-purple-200 relative">
+                                <span class="lucide-icon">🏠</span> 
+                                <div class="absolute -top-1 -right-1 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full"></div>
+                            </div>
+                            <h3 class="font-bold text-gray-800 leading-tight">Airbnb 放行李</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-4 pl-1 border-l-2 border-gray-100 ml-1 line-clamp-2">
+                        前往住宿地點寄放行李 (Put luggage)。
+                    </p>
+                    <div class="flex gap-2 mt-auto">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Via+Domenico+Scarlatti+30+Milan" target="_blank" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold text-gray-600 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors">
+                            <span class="w-3.5 h-3.5 text-indigo-500">🧭</span> 導航
+                        </a>
+                        <button class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold text-emerald-600 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors border border-emerald-100">
+                            <span class="w-3.5 h-3.5">🎟️</span> 連結
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="relative flex group transition-all duration-300 group-last:pb-0">
+                <div class="absolute left-[3.25rem] top-0 bottom-0 w-0.5 bg-gray-200 group-last:h-1/2 -z-10"></div>
+                <div class="w-14 flex-shrink-0 flex flex-col items-center pt-2 cursor-grab">
+                    <span class="text-sm font-bold text-gray-600">13:00</span>
+                    <div class="mt-2 w-3 h-3 rounded-full border-2 border-white shadow-sm ring-2 bg-indigo-500 ring-indigo-100"></div>
+                    <span class="w-4 h-4 text-gray-300 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">☰</span>
+                </div>
+                <div class="flex-1 ml-4 bg-white rounded-2xl p-4 shadow-sm border border-gray-100 hover:shadow-md transition-shadow relative">
+                    <button class="absolute top-3 right-3 p-1.5 text-gray-300 opacity-0 group-hover:opacity-100 z-10">✏️</button>
+                    <div class="flex items-start justify-between mb-3 pr-8">
+                        <div class="flex items-center gap-3">
+                            <div class="p-2.5 rounded-xl bg-pink-100 text-pink-600 border-pink-200 relative">
+                                <span class="lucide-icon">🛍️</span>
+                            </div>
+                            <h3 class="font-bold text-gray-800 leading-tight">DMAG Outlet</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-4 pl-1 border-l-2 border-gray-100 ml-1 line-clamp-2">
+                        逛街購物行程。
+                    </p>
+                    <div class="flex gap-2 mt-auto">
+                        <a href="https://www.google.com/maps/search/?api=1&query=DMAG+Outlet+Milan" target="_blank" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold text-gray-600 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors">
+                            <span class="w-3.5 h-3.5 text-indigo-500">🧭</span> 導航
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative flex group transition-all duration-300 group-last:pb-0">
+                <div class="absolute left-[3.25rem] top-0 bottom-0 w-0.5 bg-gray-200 group-last:h-1/2 -z-10"></div>
+                <div class="w-14 flex-shrink-0 flex flex-col items-center pt-2 cursor-grab">
+                    <span class="text-sm font-bold text-gray-600">14:00</span>
+                    <div class="mt-2 w-3 h-3 rounded-full border-2 border-white shadow-sm ring-2 bg-indigo-500 ring-indigo-100"></div>
+                    <span class="w-4 h-4 text-gray-300 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">☰</span>
+                </div>
+                <div class="flex-1 ml-4 bg-white rounded-2xl p-4 shadow-sm border border-gray-100 hover:shadow-md transition-shadow relative">
+                    <button class="absolute top-3 right-3 p-1.5 text-gray-300 opacity-0 group-hover:opacity-100 z-10">✏️</button>
+                    <div class="flex items-start justify-between mb-3 pr-8">
+                        <div class="flex items-center gap-3">
+                            <div class="p-2.5 rounded-xl bg-red-100 text-red-600 border-red-200 relative">
+                                <span class="lucide-icon">🍴</span>
+                            </div>
+                            <h3 class="font-bold text-gray-800 leading-tight">午餐：Matia's</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-4 pl-1 border-l-2 border-gray-100 ml-1 line-clamp-2">
+                        享用當地美食。
+                    </p>
+                    <div class="flex gap-2 mt-auto">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Matia\'s+Milan" target="_blank" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold text-gray-600 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors">
+                            <span class="w-3.5 h-3.5 text-indigo-500">🧭</span> 導航
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative flex group transition-all duration-300 group-last:pb-0">
+                <div class="absolute left-[3.25rem] top-0 bottom-0 w-0.5 bg-gray-200 group-last:h-1/2 -z-10"></div>
+                <div class="w-14 flex-shrink-0 flex flex-col items-center pt-2 cursor-grab">
+                    <span class="text-sm font-bold text-gray-600">15:00</span>
+                    <div class="mt-2 w-3 h-3 rounded-full border-2 border-white shadow-sm ring-2 bg-indigo-500 ring-indigo-100"></div>
+                    <span class="w-4 h-4 text-gray-300 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">☰</span>
+                </div>
+                <div class="flex-1 ml-4 bg-white rounded-2xl p-4 shadow-sm border border-gray-100 hover:shadow-md transition-shadow relative">
+                    <button class="absolute top-3 right-3 p-1.5 text-gray-300 opacity-0 group-hover:opacity-100 z-10">✏️</button>
+                    <div class="flex items-start justify-between mb-3 pr-8">
+                        <div class="flex items-center gap-3">
+                            <div class="p-2.5 rounded-xl bg-pink-100 text-pink-600 border-pink-200 relative">
+                                <span class="lucide-icon">🛍️</span>
+                            </div>
+                            <h3 class="font-bold text-gray-800 leading-tight">Ferrari Store</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-4 pl-1 border-l-2 border-gray-100 ml-1 line-clamp-2">
+                        參觀法拉利旗艦店。
+                    </p>
+                    <div class="flex gap-2 mt-auto">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Ferrari+Store+Milan" target="_blank" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold text-gray-600 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors">
+                            <span class="w-3.5 h-3.5 text-indigo-500">🧭</span> 導航
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative flex group transition-all duration-300 group-last:pb-0">
+                <div class="absolute left-[3.25rem] top-0 bottom-0 w-0.5 bg-gray-200 group-last:h-1/2 -z-10"></div>
+                <div class="w-14 flex-shrink-0 flex flex-col items-center pt-2 cursor-grab">
+                    <span class="text-sm font-bold text-gray-600">16:00</span>
+                    <div class="mt-2 w-3 h-3 rounded-full border-2 border-white shadow-sm ring-2 bg-indigo-500 ring-indigo-100"></div>
+                    <span class="w-4 h-4 text-gray-300 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">☰</span>
+                </div>
+                <div class="flex-1 ml-4 bg-white rounded-2xl p-4 shadow-sm border border-gray-100 hover:shadow-md transition-shadow relative">
+                    <button class="absolute top-3 right-3 p-1.5 text-gray-300 opacity-0 group-hover:opacity-100 z-10">✏️</button>
+                    <div class="flex items-start justify-between mb-3 pr-8">
+                        <div class="flex items-center gap-3">
+                            <div class="p-2.5 rounded-xl bg-green-100 text-green-600 border-green-200 relative">
+                                <span class="lucide-icon">📸</span>
+                            </div>
+                            <h3 class="font-bold text-gray-800 leading-tight">Navigli 運河區</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-4 pl-1 border-l-2 border-gray-100 ml-1 line-clamp-2">
+                        Alzaia Naviglio Grande (River) 漫步。
+                    </p>
+                    <div class="flex gap-2 mt-auto">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Alzaia+Naviglio+Grande" target="_blank" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold text-gray-600 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors">
+                            <span class="w-3.5 h-3.5 text-indigo-500">🧭</span> 導航
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative flex group transition-all duration-300">
+                <div class="absolute left-[3.25rem] top-0 bottom-0 w-0.5 bg-gray-200 group-last:h-full -z-10"></div>
+                <div class="w-14 flex-shrink-0 flex flex-col items-center pt-2 cursor-grab">
+                    <span class="text-sm font-bold text-gray-600">19:00</span>
+                    <div class="mt-2 w-3 h-3 rounded-full border-2 border-white shadow-sm ring-2 bg-indigo-500 ring-indigo-100"></div>
+                    <span class="w-4 h-4 text-gray-300 mt-2 opacity-0 group-hover:opacity-100 transition-opacity">☰</span>
+                </div>
+                <div class="flex-1 ml-4 bg-white rounded-2xl p-4 shadow-sm border border-gray-100 hover:shadow-md transition-shadow relative">
+                    <button class="absolute top-3 right-3 p-1.5 text-gray-300 opacity-0 group-hover:opacity-100 z-10">✏️</button>
+                    <div class="flex items-start justify-between mb-3 pr-8">
+                        <div class="flex items-center gap-3">
+                            <div class="p-2.5 rounded-xl bg-green-100 text-green-600 border-green-200 relative">
+                                <span class="lucide-icon">📸</span>
+                            </div>
+                            <h3 class="font-bold text-gray-800 leading-tight">聖誕市集 (Xmas market)</h3>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-4 pl-1 border-l-2 border-gray-100 ml-1 line-clamp-2">
+                        體驗米蘭聖誕市集氛圍。
+                    </p>
+                    <div class="flex gap-2 mt-auto">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Milan+Christmas+Market" target="_blank" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 text-xs font-semibold text-gray-600 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors">
+                            <span class="w-3.5 h-3.5 text-indigo-500">🧭</span> 導航
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <button class="fixed bottom-28 right-6 w-14 h-14 bg-indigo-600 text-white rounded-full shadow-xl shadow-indigo-300 flex items-center justify-center hover:bg-indigo-700 transition-all z-30">
+        <span class="w-7 h-7 font-extrabold text-3xl">+</span>
+    </button>
+
+    <nav class="fixed bottom-0 left-0 w-full bg-white border-t border-gray-100 shadow-[0_-5px_20px_rgba(0,0,0,0.03)] z-40 pb-safe">
+        <div class="flex items-center px-2 py-3">
+            <div class="flex items-center border-r border-gray-100 mr-2 pr-2">
+                <button class="flex flex-col items-center justify-center min-w-[3.5rem] gap-1 p-1 text-gray-400 hover:text-indigo-600 transition-colors">
+                    <span class="w-5 h-5">🗺️</span>
+                    <span class="text-[9px] font-bold">MAP</span>
+                </button>
+                <button class="flex flex-col items-center justify-center min-w-[3.5rem] gap-1 p-1 text-gray-400 hover:text-indigo-600 transition-colors">
+                    <span class="w-5 h-5">🪙</span>
+                    <span class="text-[9px] font-bold">RATE</span>
+                </button>
+            </div>
+
+            <div class="flex-1 flex overflow-x-auto gap-3 px-2 no-scrollbar" style="scroll-snap-type: x mandatory;">
+                <div class="scroll-snap-align-center">
+                    <button class="flex-shrink-0 flex flex-col items-center justify-center w-12 h-14 rounded-xl transition-all duration-300 border bg-white text-gray-400 border-gray-100">
+                        <span class="text-[10px] uppercase font-bold tracking-wider opacity-80">Dec</span>
+                        <span class="text-lg font-black leading-none">11</span>
+                    </button>
+                </div>
+                <div class="scroll-snap-align-center">
+                    <button class="flex-shrink-0 flex flex-col items-center justify-center w-12 h-14 rounded-xl transition-all duration-300 border bg-indigo-600 text-white border-indigo-600 shadow-lg shadow-indigo-200 transform scale-105">
+                        <span class="text-[10px] uppercase font-bold tracking-wider opacity-80">Dec</span>
+                        <span class="text-lg font-black leading-none">12</span>
+                    </button>
+                </div>
+                <div class="scroll-snap-align-center"><button class="flex-shrink-0 flex flex-col items-center justify-center w-12 h-14 rounded-xl transition-all duration-300 border bg-white text-gray-400 border-gray-100"><span class="text-[10px] uppercase font-bold tracking-wider opacity-80">Dec</span><span class="text-lg font-black leading-none">13</span></button></div>
+                <div class="scroll-snap-align-center"><button class="flex-shrink-0 flex flex-col items-center justify-center w-12 h-14 rounded-xl transition-all duration-300 border bg-white text-gray-400 border-gray-100"><span class="text-[10px] uppercase font-bold tracking-wider opacity-80">Dec</span><span class="text-lg font-black leading-none">14</span></button></div>
+                <div class="scroll-snap-align-center"><button class="flex-shrink-0 flex flex-col items-center justify-center w-12 h-14 rounded-xl transition-all duration-300 border bg-white text-gray-400 border-gray-100"><span class="text-[10px] uppercase font-bold tracking-wider opacity-80">Dec</span><span class="text-lg font-black leading-none">15</span></button></div>
+                <div class="scroll-snap-align-center"><button class="flex-shrink-0 flex flex-col items-center justify-center w-12 h-14 rounded-xl transition-all duration-300 border bg-white text-gray-400 border-gray-100"><span class="text-[10px] uppercase font-bold tracking-wider opacity-80">Dec</span><span class="text-lg font-black leading-none">16</span></button></div>
+                <div class="scroll-snap-align-center"><button class="flex-shrink-0 flex flex-col items-center justify-center w-12 h-14 rounded-xl transition-all duration-300 border bg-white text-gray-400 border-gray-100"><span class="text-[10px] uppercase font-bold tracking-wider opacity-80">Dec</span><span class="text-lg font-black leading-none">17</span></button></div>
+                <div class="scroll-snap-align-center"><button class="flex-shrink-0 flex flex-col items-center justify-center w-12 h-14 rounded-xl transition-all duration-300 border bg-white text-gray-400 border-gray-100"><span class="text-[10px] uppercase font-bold tracking-wider opacity-80">Dec</span><span class="text-lg font-black leading-none">18</span></button></div>
+                <div class="scroll-snap-align-center"><button class="flex-shrink-0 flex flex-col items-center justify-center w-12 h-14 rounded-xl transition-all duration-300 border bg-white text-gray-400 border-gray-100"><span class="text-[10px] uppercase font-bold tracking-wider opacity-80">Dec</span><span class="text-lg font-black leading-none">19</span></button></div>
+                <div class="scroll-snap-align-center"><button class="flex-shrink-0 flex flex-col items-center justify-center w-12 h-14 rounded-xl transition-all duration-300 border bg-white text-gray-400 border-gray-100"><span class="text-[10px] uppercase font-bold tracking-wider opacity-80">Dec</span><span class="text-lg font-black leading-none">20</span></button></div>
+                <div class="scroll-snap-align-center"><button class="flex-shrink-0 flex flex-col items-center justify-center w-12 h-14 rounded-xl transition-all duration-300 border bg-white text-gray-400 border-gray-100"><span class="text-[10px] uppercase font-bold tracking-wider opacity-80">Dec</span><span class="text-lg font-black leading-none">21</span></button></div>
+                <div class="scroll-snap-align-center"><button class="flex-shrink-0 flex flex-col items-center justify-center w-12 h-14 rounded-xl transition-all duration-300 border bg-white text-gray-400 border-gray-100"><span class="text-[10px] uppercase font-bold tracking-wider opacity-80">Dec</span><span class="text-lg font-black leading-none">22</span></button></div>
+                <div class="scroll-snap-align-center"><button class="flex-shrink-0 flex flex-col items-center justify-center w-12 h-14 rounded-xl transition-all duration-300 border bg-white text-gray-400 border-gray-100"><span class="text-[10px] uppercase font-bold tracking-wider opacity-80">Dec</span><span class="text-lg font-black leading-none">23</span></button></div>
+            </div>
+          
+            <div class="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-white to-transparent pointer-events-none"></div>
+        </div>
+    </nav>
+
+    <div class="modal-base fixed inset-0 z-[70] flex items-end sm:items-center justify-center pointer-events-none hidden">
+      <div class="absolute inset-0 bg-black/50 backdrop-blur-sm pointer-events-auto transition-opacity"></div>
+      <div class="w-full sm:w-[480px] bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden pointer-events-auto pb-safe max-h-[90vh] flex flex-col">
+        <div class="bg-indigo-600 px-6 py-4 flex justify-between items-center text-white shrink-0">
+          <h3 class="font-bold text-lg">新增行程 (非功能性)</h3>
+          <button class="p-1 hover:bg-white/20 rounded-full transition-colors">❌</button>
+        </div>
+
+        <form class="p-6 overflow-y-auto">
+          <div class="space-y-4">
+            <div class="grid grid-cols-3 gap-4">
+              <div class="col-span-1">
+                <label class="block text-xs font-bold text-gray-500 mb-1">時間</label>
+                <input type="time" class="w-full bg-gray-50 border border-gray-200 rounded-lg p-2.5 outline-none font-mono" value="12:00" />
+              </div>
+              <div class="col-span-2">
+                <label class="block text-xs font-bold text-gray-500 mb-1">類型</label>
+                <select class="w-full bg-gray-50 border border-gray-200 rounded-lg p-2.5 outline-none">
+                  <option>觀光 (Sightseeing)</option>
+                  <option>美食 (Food)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-500 mb-1">標題</label>
+              <input type="text" placeholder="例如：米蘭大教堂" class="w-full bg-gray-50 border border-gray-200 rounded-lg p-2.5 outline-none font-bold text-gray-800" />
+            </div>
+
+            <div class="bg-amber-50 rounded-xl p-4 border border-amber-100">
+              <label class="block text-xs font-bold text-amber-700 mb-2 flex items-center gap-1">
+                <span class="w-3 h-3">🎟️</span> 門票 / 憑證管理 (非功能性)
+              </label>
+              <div class="flex gap-2">
+                 <button class="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold border bg-gray-200 text-gray-700 border-gray-300">無需門票</button>
+                 <button class="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold border bg-red-100 text-red-700 border-red-300">尚未購買</button>
+                 <button class="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold border bg-white border-gray-200 text-gray-500">已取得</button>
+              </div>
+            </div>
+            
+            <div>
+              <label class="block text-xs font-bold text-gray-500 mb-1">描述</label>
+              <textarea rows="2" placeholder="行程備註..." class="w-full bg-gray-50 border border-gray-200 rounded-lg p-2.5 outline-none resize-none"></textarea>
+            </div>
+          </div>
+
+          <div class="mt-8 flex gap-3">
+            <button type="submit" class="flex-1 py-3 bg-indigo-600 text-white font-bold rounded-xl transition-colors shadow-lg shadow-indigo-200 flex justify-center items-center gap-2">
+              <span class="w-5 h-5">💾</span> 儲存行程
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-base fixed inset-0 z-[60] flex items-end sm:items-center justify-center hidden">
+        <div class="absolute inset-0 bg-black/40 backdrop-blur-sm"></div>
+        <div class="w-full sm:w-80 bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden pb-safe">
+            <div class="bg-indigo-600 p-4 flex justify-between items-center text-white">
+                <div class="flex items-center gap-2"><span class="w-5 h-5">🪙</span><h3 class="font-bold">匯率換算 (非功能性)</h3></div>
+                <button class="p-1 hover:bg-white/20 rounded-full transition-colors">❌</button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="text-center text-gray-500">請在原始 React 應用中使用此功能</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
